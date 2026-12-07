@@ -38,6 +38,11 @@ searchButton.addEventListener('click', function() {
             else if (keyword.includes('temple')) {
                 results = data.temples;
             }
+            else if (keyword.includes('country') || keyword.includes('countries')) {
+                data.countries.forEach(country => {
+                    results = results.concat(country.cities);
+                });
+            }
             else {
                 data.countries.forEach(country => {
                     if (country.name.toLowerCase().includes(keyword)) {
